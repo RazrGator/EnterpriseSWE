@@ -1,0 +1,96 @@
+openapi: 3.0.4
+info:
+  title: Movie Showtimes API
+  description: Returns data for a movie selected by the user at a specific theater. Client sends movie ID to server and the data is accessed and returned.
+  version: 1.0.0
+
+paths:
+  /showtimes:
+    get:
+      summary: Find showtimes by ID
+      description: Return showtimes based on ID
+      operationId: getShowtimesbyID
+      parameters:
+        - name: movieID
+          in: query
+          description: ID of movie for showtime
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: showtime found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  format: date-time
+        "404":
+          description: showtime not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+  /selections:
+    post:
+      summary: Create new movie selection
+      description: Add new movie selection via ID
+      operationId: postSelectionbyID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: movieID
+              properties:
+                movieID: { type: string }
+      responses:
+        "201":
+          description: selection added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  movieID: { type: string }
+        "400":
+          description: bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string }
+    /selections/{movieID}:
+      delete:
+        summary: Delete a movie selection
+        description: Delete movie selection via ID
+        operationId: deleteSelectionbyID
+        parameters:
+          - name: movieID
+            in: path
+            required: true
+            schema: { type: string }
+        responses:
+          "204":
+            description: selection removed
+          "404":
+            description: selection not found
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    movieID: { type: string }
+          "400":
+            description: bad request
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    message: { type: string }
